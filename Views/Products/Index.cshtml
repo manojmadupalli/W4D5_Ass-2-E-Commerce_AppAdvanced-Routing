@@ -1,0 +1,53 @@
+﻿@{
+    ViewData["Title"] = "Products";
+    var products = ViewData["Products"] as List<Ecommerce.Models.Product>;
+    var categories = products.Select(p => p.Category).Distinct().ToList();
+}
+
+<h2>@ViewData["Message"]</h2>
+
+<h3>Filter by Category & Price Range:</h3>
+<ul>
+    @foreach (var category in categories)
+    {
+        <li>
+            @category:
+            <a href="/products/filter/@category/0-50">0 - 50</a> |
+            <a href="/products/filter/@category/51-200">51 - 200</a> |
+            <a href="/products/filter/@category/201-1000">201 - 1000</a>
+        </li>
+    }
+</ul>
+
+<h3>All Products:</h3>
+@if (products != null && products.Count > 0)
+{
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price ($)</th>
+            <th>Details</th>
+        </tr>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Price</td>
+                <td><a href="/products/category/@product.Id">View</a></td>
+                <td>
+                    <a href="/cart/add?id=@product.Id&name=@product.Name&category=@product.Category&price=@product.Price">
+                        Add to Cart
+                    </a>
+                </td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>No products available.</p>
+}

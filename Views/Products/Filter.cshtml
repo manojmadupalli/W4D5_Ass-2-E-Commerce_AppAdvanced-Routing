@@ -1,0 +1,36 @@
+﻿@{
+    ViewData["Title"] = "Products - Filter";
+    var products = ViewData["Products"] as List<Ecommerce.Models.Product>;
+}
+
+<h2>@ViewData["Message"]</h2>
+
+@if (products != null && products.Count > 0)
+{
+    <table border="1">
+        <tr>
+            <th>ID</th>
+            <th>Name</th>
+            <th>Category</th>
+            <th>Price ($)</th>
+            <th>Details</th>
+        </tr>
+        @foreach (var product in products)
+        {
+            <tr>
+                <td>@product.Id</td>
+                <td>@product.Name</td>
+                <td>@product.Category</td>
+                <td>@product.Price</td>
+                <td><a href="/products/category/@product.Id">View</a></td>
+            </tr>
+        }
+    </table>
+}
+else
+{
+    <p>No products found for @ViewData["Category"] in the price range @ViewData["PriceRange"].</p>
+}
+
+<p><a href="/products">Back to Products</a></p>
+

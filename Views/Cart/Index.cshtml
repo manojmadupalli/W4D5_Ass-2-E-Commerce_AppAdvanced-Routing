@@ -1,0 +1,44 @@
+﻿
+@{
+    ViewData["Title"] = "Cart";
+    var cartItems = ViewData["CartItems"] as List<Product> ?? new List<Product>();
+}
+
+<h2>@ViewData["Message"]</h2>
+
+@if (cartItems.Count == 0)
+{
+    <p>Your cart is empty. <a href="/products">Browse products</a></p>
+}
+else
+{
+    <table border="1" cellpadding="5">
+        <thead>
+            <tr>
+                <th>Product ID</th>
+                <th>Name</th>
+                <th>Category</th>
+                <th>Price</th>
+            </tr>
+        </thead>
+        <tbody>
+            @foreach (var item in cartItems)
+            {
+                <tr>
+                    <td>@item.Id</td>
+                    <td>@item.Name</td>
+                    <td>@item.Category</td>
+                    <td>@item.Price.ToString("C")</td>
+                </tr>
+            }
+        </tbody>
+    </table>
+
+    <p>
+        <a href="/cart/checkout">
+            <button>Proceed to Checkout</button>
+        </a>
+    </p>
+}
+<p>
+    <a href="/products">Continue Shopping</a>
